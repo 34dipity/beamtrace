@@ -22,7 +22,7 @@ WORKDIR /src/packages/beamtrace_runtime
 RUN gleam deps download \
     && gleam export erlang-shipment
 
-FROM erlang:29-alpine@sha256:3dafa493351d5cb1dba578c0b49219902a665c56e0b4a86ea6b08779902b1a5d
+FROM erlang:29-alpine@sha256:735d4cac5b1e8c6e048a3de69ccdea36d6e35c0683ae0a2de05cb40d3725422a
 
 LABEL org.opencontainers.image.title="BeamTrace" \
       org.opencontainers.image.description="BEAM causal workbench" \
