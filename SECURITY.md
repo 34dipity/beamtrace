@@ -6,7 +6,6 @@ Please do not open a public issue for a suspected vulnerability.
 
 To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
 You can also use [GitHub's private reporting form](https://github.com/P4suta/beamtrace/security/advisories/new).
-Keep vulnerability details out of public issues.
 Include affected versions, reproduction steps, impact, and any suggested mitigation.
 Do not include real cookies, tokens, raw captures, or customer data.
 
