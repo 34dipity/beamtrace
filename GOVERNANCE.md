@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 # Governance
 
-BeamTrace is currently maintained by [@P4suta](https://github.com/P4suta). The maintainer owns releases, security response, project scope, and final decisions on public contracts.
+BeamTrace is currently maintained by [@34dipity](https://github.com/34dipity).
+The maintainer owns releases, security response, project scope, and final decisions on public contracts.
 
 Changes are developed test-first. Public-contract, trace-semantics, privacy, storage, or protocol changes should start with an issue and a concrete failing acceptance example. Routine fixes can proceed directly to a pull request.
 

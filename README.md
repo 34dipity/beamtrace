@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 # BeamTrace
 
-[![TDD](https://github.com/P4suta/beamtrace/actions/workflows/ci.yml/badge.svg)](https://github.com/P4suta/beamtrace/actions/workflows/ci.yml) [![Security](https://github.com/P4suta/beamtrace/actions/workflows/security.yml/badge.svg)](https://github.com/P4suta/beamtrace/actions/workflows/security.yml)
+[![TDD](https://github.com/34dipity/beamtrace/actions/workflows/ci.yml/badge.svg)](https://github.com/34dipity/beamtrace/actions/workflows/ci.yml) [![Security](https://github.com/34dipity/beamtrace/actions/workflows/security.yml/badge.svg)](https://github.com/34dipity/beamtrace/actions/workflows/security.yml)
 
 BeamTrace records one bounded causal operation from Gleam, Elixir, or Erlang,
 then explains what was observed, what was inferred, and where evidence ends.
@@ -11,7 +11,7 @@ It does not add an RPC shell, process mutation, process killing, or an ETS brows
 
 ### Native ZIP (recommended CLI)
 
-Download the archive for your platform from the [GitHub release](https://github.com/P4suta/beamtrace/releases):
+Download the archive for your platform from the [GitHub release](https://github.com/34dipity/beamtrace/releases):
 
 - `beamtrace-<version>-linux-x64.zip`
 - `beamtrace-<version>-linux-arm64.zip`
@@ -20,13 +20,15 @@ Download the archive for your platform from the [GitHub release](https://github.
 - `beamtrace-<version>-windows-x64.zip`
 
 Each self-contained archive includes ERTS.
-Download its adjacent `.sha256` file, verify the checksum, and verify the GitHub artifact attestation before running it:
+Download its adjacent `.sha256` file, verify the checksum, and verify the GitHub artifact attestation before running it.
+The attestations of versions up to 0.2.0 carry the former login of the GitHub account.
+For these versions, replace the `gh` command below with the [two commands in the release guide](docs/releasing.md#provenance-of-releases-up-to-version-020).
 
 ```sh
 VERSION=0.2.0 # x-release-please-version
 TARGET=linux-x64
 sha256sum --check beamtrace-${VERSION}-${TARGET}.zip.sha256
-gh attestation verify beamtrace-${VERSION}-${TARGET}.zip --repo P4suta/beamtrace
+gh attestation verify beamtrace-${VERSION}-${TARGET}.zip --repo 34dipity/beamtrace
 unzip beamtrace-${VERSION}-${TARGET}.zip
 ./beamtrace-${VERSION}-${TARGET}/bin/beamtrace version
 ```
@@ -47,12 +49,12 @@ See the [`beamtrace_core` guide](packages/beamtrace_core/README.md).
 
 ### OCI
 
-The release workflow publishes immutable version and commit tags to `ghcr.io/p4suta/beamtrace`.
+The release workflow publishes immutable version and commit tags to `ghcr.io/34dipity/beamtrace`.
 Pin the digest reported by your verified release:
 
 ```sh
-docker pull ghcr.io/p4suta/beamtrace@sha256:DIGEST
-docker run --rm ghcr.io/p4suta/beamtrace@sha256:DIGEST version
+docker pull ghcr.io/34dipity/beamtrace@sha256:DIGEST
+docker run --rm ghcr.io/34dipity/beamtrace@sha256:DIGEST version
 ```
 
 ## 60-second demo
@@ -198,10 +200,10 @@ See [Development](docs/development.md), [Contributing](CONTRIBUTING.md), and [Re
 
 ## Contact
 
-Report bugs and request features in [GitHub Issues](https://github.com/P4suta/beamtrace/issues).
-Ask usage questions in [GitHub Discussions](https://github.com/P4suta/beamtrace/discussions).
+Report bugs and request features in [GitHub Issues](https://github.com/34dipity/beamtrace/issues).
+Ask usage questions in [GitHub Discussions](https://github.com/34dipity/beamtrace/discussions).
 For general questions, private inquiries, or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
-Follow the [security policy](https://github.com/P4suta/beamtrace/blob/main/SECURITY.md) to report a vulnerability.
+Follow the [security policy](https://github.com/34dipity/beamtrace/blob/main/SECURITY.md) to report a vulnerability.
 
 ## License
 

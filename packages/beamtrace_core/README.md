@@ -142,7 +142,7 @@ External boundaries, integrity issues, ambiguity, and unavailable time remain ex
 
 `beamtrace_core` supports Gleam 1.18 or newer within the 1.x series and compiles for both Erlang and JavaScript targets.
 
-See the [project contacts](https://github.com/P4suta/beamtrace#contact) for bug reports, feature requests, and private inquiries.
+See the [project contacts](https://github.com/34dipity/beamtrace#contact) for bug reports, feature requests, and private inquiries.
 
 ## License
 

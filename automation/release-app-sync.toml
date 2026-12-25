@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 workplace = "8f95af89faf8535b63a6"
-repository = "P4suta/beamtrace"
+repository = "34dipity/beamtrace"
 repository_id = 1343313550
 owner_id = 42543015
 environment = "release-automation"

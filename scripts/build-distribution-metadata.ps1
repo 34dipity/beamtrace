@@ -5,7 +5,7 @@ param(
     [ValidatePattern('^https://')]
     [string] $BaseUrl,
     [ValidatePattern('^https://')]
-    [string] $Homepage = 'https://github.com/P4suta/beamtrace',
+    [string] $Homepage = 'https://github.com/34dipity/beamtrace',
     [string] $OutputDirectory
 )
 

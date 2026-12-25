@@ -16,7 +16,7 @@ Pass the named secrets only to the pinned official App token action with explici
 Reject missing values and unresolved references before minting a token.
 The action revokes its token after the job.
 
-The manual **Verify credential access** workflow creates only a token restricted to `P4suta/beamtrace` with contents read access.
+The manual **Verify credential access** workflow creates only a token restricted to `34dipity/beamtrace` with contents read access.
 It accepts only a manual dispatch from main in the expected repository and protected environment.
 It performs no checkout, signing, registry publication, release creation, or deployment.
 The release contract parses both App workflows and rejects broader permissions, other secret consumers, changed trust conditions, and token revocation bypasses.

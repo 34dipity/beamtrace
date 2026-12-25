@@ -10,7 +10,7 @@ Remove the `prerelease` setting through a reviewed change before `v1.0.0`.
 Reuse the reviewed release-please App through the canonical shared Doppler config.
 Sync only `RELEASE_APP_CLIENT_ID` and `RELEASE_APP_PRIVATE_KEY` from the purpose-specific `beamtrace.github_automation` config to `release-automation`.
 Restrict the environment to `main` and turn off administrator bypass.
-Restrict minted App tokens to `P4suta/beamtrace` and the reviewed Contents, Pull requests, and Issues permissions.
+Restrict minted App tokens to `34dipity/beamtrace` and the reviewed Contents, Pull requests, and Issues permissions.
 
 Keep `release` restricted to tags matching `v*`, and set `DOPPLER_HEX_IDENTITY_ID` to the read-only identity for `beamtrace.release`.
 Store a current Hex key restricted to package `beamtrace_core` as `HEXPM_API_KEY` in `beamtrace.release`.
@@ -27,9 +27,9 @@ Apply the environment and branch policies after preparing the scoped Hex identit
 
 ```powershell
 ./scripts/configure-github.ps1 `
-  -Repository P4suta/beamtrace `
+  -Repository 34dipity/beamtrace `
   -DopplerHexIdentityId '<hex-identity-id>'
-./scripts/audit-github.ps1 -Repository P4suta/beamtrace
+./scripts/audit-github.ps1 -Repository 34dipity/beamtrace
 ```
 
 The GitHub App token action uses the two named environment secrets synchronized from Doppler.
@@ -105,3 +105,20 @@ For publication, it keeps the source in `release-source` and checks out the exac
 The reviewed tooling receives the immutable source root explicitly and can't substitute `main` app source.
 Remove the temporary `main` environment policy immediately after every environment-protected publication job completes.
 Recovery reuses the release pull request's human approval and must never substitute different source for an approved tag.
+
+## Provenance of releases up to version 0.2.0
+
+The attestations of versions 0.1.0, 0.1.1, and 0.2.0 carry the former login of the GitHub account and the repository ID `1343313550`.
+The [README](../README.md#native-zip-recommended-cli) shows the command for later versions.
+Verify each file of these three releases with two commands:
+
+```sh
+gh attestation download FILE --repo 34dipity/beamtrace
+gh attestation verify FILE --bundle BUNDLE --repo P4suta/beamtrace --format json \
+  --jq '.[].verificationResult.signature.certificate.sourceRepositoryIdentifier'
+```
+
+`FILE` is a native archive, the Hex package, a checksum file, or a file with package manager metadata.
+`BUNDLE` is the file that the first command writes.
+With `--bundle`, the second command compares `--repo` only with the recorded name.
+Accept `FILE` only when each printed line is `1343313550`.
