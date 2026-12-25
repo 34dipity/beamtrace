@@ -15,7 +15,7 @@ Release tags matching `v*` cannot be rewritten or deleted without an explicit ad
 
 - Workflows default to read-only token permissions and elevate only per job.
 - Third-party Actions are allow-listed and every Action reference is pinned to a full commit SHA.
-- Renovate proposes dependency updates under the shared [P4suta/renovate-config](https://github.com/P4suta/renovate-config) policy, which `renovate.json` extends and labels `type: dependencies`.
+- Renovate proposes dependency updates under the shared [34dipity/renovate-config](https://github.com/34dipity/renovate-config) policy, which `renovate.json` extends and labels `type: dependencies`.
   Non-major updates are grouped into one `build(deps): …` pull request before 9am on Monday (Asia/Tokyo) and merge automatically once the required checks pass; major updates wait for the maintainer, and a release must be three days old before it is proposed.
   Renovate reads GitHub Actions (including the toolchain versions given to `erlef/setup-beam`), npm, the OCI `Dockerfile`, `.mise.toml`, and the Hex requirements of each `gleam.toml` it can parse.
   Container images and verified release downloads pinned inside `scripts/*.ps1` carry a `# renovate:` comment that the custom managers in `renovate.json` read, and the governance gate refuses a digest-pinned image without one.
@@ -33,8 +33,8 @@ Renovate skips any `gleam.toml` that declares a path or git dependency, so the H
 Authenticate `gh` as a repository administrator, then run:
 
 ```powershell
-./scripts/configure-github.ps1 -Repository P4suta/beamtrace -ReleasePleaseAppClientId '<client-id>'
-./scripts/audit-github.ps1 -Repository P4suta/beamtrace
+./scripts/configure-github.ps1 -Repository 34dipity/beamtrace -ReleasePleaseAppClientId '<client-id>'
+./scripts/audit-github.ps1 -Repository 34dipity/beamtrace
 ```
 
 The configure script is idempotent: it updates metadata, topics, labels, Actions permissions, security controls, both release environments, the App client ID variable, and named rulesets. Private keys and API keys remain manual environment secrets. The audit script exits non-zero on policy drift. Local policy structure is covered by `scripts/test-repository-governance.ps1` and the normal `scripts/test-all.ps1` gate. See [releasing.md](releasing.md) for the complete setup and failure contract.
