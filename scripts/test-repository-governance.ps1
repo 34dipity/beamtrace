@@ -44,7 +44,7 @@ foreach ($relativePath in $requiredFiles) {
 
 $securityPolicy = Get-Content -Raw -LiteralPath (Join-Path $repoRoot 'SECURITY.md')
 foreach ($marker in @(
-    'https://github.com/P4suta/beamtrace/security/advisories/new',
+    'https://github.com/34dipity/beamtrace/security/advisories/new',
     'within 7 days',
     'within 90 days'
 )) {
@@ -85,7 +85,7 @@ $coreConfig = Get-Content -Raw -LiteralPath (Join-Path $repoRoot 'packages/beamt
 if (-not $coreConfig.Contains('qcheck = "1.0.5"')) {
     throw 'qcheck must be an exact core dev dependency for reproducible property tests.'
 }
-foreach ($marker in @('[repository]', 'type = "github"', 'user = "P4suta"', 'repo = "beamtrace"', 'path = "packages/beamtrace_core"')) {
+foreach ($marker in @('[repository]', 'type = "github"', 'user = "34dipity"', 'repo = "beamtrace"', 'path = "packages/beamtrace_core"')) {
     if (-not $coreConfig.Contains($marker)) {
         throw "The publishable core metadata is missing: $marker"
     }
@@ -163,7 +163,7 @@ $tuiConfig = Get-Content -Raw -LiteralPath (Join-Path $repoRoot 'packages/beamtr
 if ($tuiConfig -notmatch 'etui\s*=\s*\{[\s\S]*?ref\s*=\s*"[0-9a-f]{40}"[\s\S]*?\}') {
     throw 'The unreleased etui fix must be pinned to a full commit SHA.'
 }
-$expectedEtuiRepo = 'https://github.com/P4suta/etui.git'
+$expectedEtuiRepo = 'https://github.com/34dipity/etui.git'
 $expectedEtuiCommit = '99886c6a280281c6a4b80d0d354e979eb60590e5'
 if (-not $tuiConfig.Contains("git = `"$expectedEtuiRepo`"") -or -not $tuiConfig.Contains("ref = `"$expectedEtuiCommit`"")) {
     throw 'The TUI dependency does not pin the reviewed OTP 27 etui fork commit.'
@@ -183,7 +183,7 @@ $webConfig = Get-Content -Raw -LiteralPath (Join-Path $repoRoot 'packages/beamtr
 if ($webConfig -notmatch 'lustre\s*=\s*\{[\s\S]*?ref\s*=\s*"[0-9a-f]{40}"[\s\S]*?\}') {
     throw 'The patched Lustre dependency must be pinned to a full commit SHA.'
 }
-$expectedLustreRepo = 'https://github.com/P4suta/lustre.git'
+$expectedLustreRepo = 'https://github.com/34dipity/lustre.git'
 $expectedLustreCommit = '2d0b444a52bab6da8637c7f3a5f6c26399eb200f'
 if (-not $webConfig.Contains("git = `"$expectedLustreRepo`"") -or -not $webConfig.Contains("ref = `"$expectedLustreCommit`"")) {
     throw 'The web dependency does not pin the reviewed single-pass Lustre commit.'
@@ -211,7 +211,7 @@ foreach ($marker in @('* text=auto eol=lf', '*.cmd text eol=crlf', '*.beamtrace 
 }
 
 $codeowners = Get-Content -Raw -LiteralPath (Join-Path $repoRoot '.github/CODEOWNERS')
-foreach ($marker in @('* @P4suta', '/.github/ @P4suta', '/SECURITY.md @P4suta')) {
+foreach ($marker in @('* @34dipity', '/.github/ @34dipity', '/SECURITY.md @34dipity')) {
     if (-not $codeowners.Contains($marker)) {
         throw "CODEOWNERS is missing: $marker"
     }
@@ -276,8 +276,8 @@ foreach ($marker in @('repos/$Repository/immutable-releases', 'Immutable release
 }
 
 $renovate = Get-Content -Raw -LiteralPath (Join-Path $repoRoot 'renovate.json') | ConvertFrom-Json
-if (@($renovate.extends) -notcontains 'github>P4suta/renovate-config') {
-    throw 'Renovate does not extend the shared P4suta dependency-update policy.'
+if (@($renovate.extends) -notcontains 'github>34dipity/renovate-config') {
+    throw 'Renovate does not extend the shared 34dipity dependency-update policy.'
 }
 if (@($renovate.labels) -notcontains 'type: dependencies') {
     throw 'Renovate pull requests are not labelled as dependency updates.'

@@ -22,7 +22,7 @@ foreach ($marker in @(
     'description = "Target-independent causal trace contracts and analysis for BeamTrace"',
     '[repository]',
     'type = "github"',
-    'user = "P4suta"',
+    'user = "34dipity"',
     'repo = "beamtrace"',
     'path = "packages/beamtrace_core"'
 )) {
@@ -130,7 +130,7 @@ try {
     & tar -xf $tarball -C $resolvedTemp metadata.config
     if ($LASTEXITCODE -ne 0) { throw 'Could not extract Hex package metadata.' }
     $metadata = Get-Content -Raw -LiteralPath (Join-Path $resolvedTemp 'metadata.config')
-    foreach ($marker in @('https://github.com/P4suta/beamtrace', 'Apache-2.0', 'MIT')) {
+    foreach ($marker in @('https://github.com/34dipity/beamtrace', 'Apache-2.0', 'MIT')) {
         if (-not $metadata.Contains($marker)) {
             throw "Hex tarball metadata is missing: $marker"
         }

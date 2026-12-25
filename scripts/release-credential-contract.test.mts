@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { parseDocument, stringify } from "yaml";
 
@@ -385,3 +390,45 @@ for (const kind of ["proposal", "verify"] satisfies Kind[]) {
 		);
 	});
 }
+
+test("package manager metadata links this repository by default", () => {
+	const output = mkdtempSync(join(tmpdir(), "beamtrace-metadata-"));
+	try {
+		const version = readFileSync(
+			new URL("../version.txt", import.meta.url),
+			"utf8",
+		).trim();
+		for (const target of [
+			"linux-arm64",
+			"linux-x64",
+			"macos-arm64",
+			"macos-x64",
+			"windows-x64",
+		]) {
+			const archive = `beamtrace-${version}-${target}.zip`;
+			const digest = createHash("sha256").update(archive).digest("hex");
+			writeFileSync(join(output, archive), archive);
+			writeFileSync(join(output, `${archive}.sha256`), `${digest}  ${archive}`);
+		}
+		execFileSync("pwsh", [
+			"-NoProfile",
+			"-File",
+			fileURLToPath(
+				new URL("build-distribution-metadata.ps1", import.meta.url),
+			),
+			"-BaseUrl",
+			"https://downloads.example.test/beamtrace",
+			"-OutputDirectory",
+			output,
+		]);
+		const manifest: unknown = JSON.parse(
+			readFileSync(join(output, "beamtrace.json"), "utf8"),
+		);
+		assert.equal(
+			fields(manifest).homepage,
+			"https://github.com/34dipity/beamtrace",
+		);
+	} finally {
+		rmSync(output, { recursive: true, force: true });
+	}
+});
