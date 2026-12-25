@@ -5,7 +5,7 @@ BeamTrace handles production metadata and distribution credentials.
 Please do not open a public issue for a suspected vulnerability.
 
 To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
-You can also use [GitHub's private reporting form](https://github.com/P4suta/beamtrace/security/advisories/new).
+You can also use [GitHub's private reporting form](https://github.com/34dipity/beamtrace/security/advisories/new).
 Include affected versions, reproduction steps, impact, and any suggested mitigation.
 Do not include real cookies, tokens, raw captures, or customer data.
 
