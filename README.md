@@ -25,7 +25,7 @@ The attestations of versions up to 0.2.0 carry the former login of the GitHub ac
 For these versions, replace the `gh` command below with the [two commands in the release guide](docs/releasing.md#provenance-of-releases-up-to-version-020).
 
 ```sh
-VERSION=0.2.0 # x-release-please-version
+VERSION=0.3.0 # x-release-please-version
 TARGET=linux-x64
 sha256sum --check beamtrace-${VERSION}-${TARGET}.zip.sha256
 gh attestation verify beamtrace-${VERSION}-${TARGET}.zip --repo 34dipity/beamtrace
